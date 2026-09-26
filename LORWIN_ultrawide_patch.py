@@ -15,7 +15,7 @@ Defaults (auto-detected if not given):
 """
 import argparse, hashlib, os, pathlib, shutil, struct, sys
 
-TABLE_OFFSET = 0xA46C50
+TABLE_OFFSET = 0xA48370  # Sept 2026 Steam build (13,082,624 B); was 0xA46C50 pre-Sept-16 update
 # v2 popular table: 16:9 | 21:9 (2560x1080) | UW (3440x1440) | 32:9 (5120x1440)
 NEW_TABLE = struct.pack('<4f', 1.7777778, 2560/1080, 3440/1440, 5120/1440)
 # accepted "before" states: v1.0 original and v1.1 (single-3440 patch)

@@ -1,17 +1,19 @@
 # LORWIN Legacy Edition — ultrawide patch (2560x1080 and up)
 
-Static-only fix, game not run during development. Replaces the legacy aspect
-filter table with popular widescreen aspects above 1920x1080.
+Static-only fix — the game was never launched during development. It swaps the exe's legacy aspect table for common widescreen ratios above 1080p.
 
 ## What it does
-- `witn.exe` aspect table at file offset `0xA46C50` (16 bytes) becomes:
-  1.77778 (16:9 — 1920x1080, 2560x1440, 3840x2160) /
-  2.37037 (21:9 — 2560x1080, 5120x2160) /
-  2.38889 (UW — 3440x1440) /
-  3.55556 (32:9 — 3840x1080, 5120x1440)
+- `witn.exe` aspect table at file offset `0xA48370` (current Steam build; `0xA46C50` on pre-Sept-2026 builds):
+
+  | Ratio | Resolutions unlocked |
+  |-------|----------------------|
+  | 16:9 (1.778) | 1920x1080, 2560x1440, 3840x2160 |
+  | 21:9 (2.370) | 2560x1080, 5120x2160 |
+  | 21:9 UW (2.389) | 3440x1440 |
+  | 32:9 (3.556) | 3840x1080, 5120x1440 |
+
 - Drops legacy 16:10 / 4:3 / 5:4 from the resolution list (revert restores them).
-- `%LOCALAPPDATA%\Aspyr\War in the North\GameSettings.dat` offsets `0x2C`/`0x30`:
-  1920x1080 → 3440x1440
+- Sets `GameSettings.dat` (`%LOCALAPPDATA%\Aspyr\War in the North`, offsets `0x2C`/`0x30`) to 3440x1440.
 
 ## Before you start
 

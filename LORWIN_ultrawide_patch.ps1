@@ -13,7 +13,7 @@ param(
 )
 $ErrorActionPreference = "Stop"
 
-$TABLE = 0xA46C50
+$TABLE = 0xA48370  # Sept 2026 Steam build (13,082,624 B); was 0xA46C50 pre-Sept-16 update
 # v2 popular table bytes: 16:9 | 21:9 (2560x1080) | UW (3440x1440) | 32:9 (5120x1440)
 $NEW_TABLE = [byte[]](0x39,0x8E,0xE3,0x3F, 0x26,0xB4,0x17,0x40, 0x8E,0xE3,0x18,0x40, 0x39,0x8E,0x63,0x40)
 # accepted "before" states: v1.0 original and v1.1 (single-3440 patch)
